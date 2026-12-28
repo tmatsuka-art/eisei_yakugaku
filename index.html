@@ -1280,21 +1280,21 @@ async function loadData() {
             classifyQuestion(q);
             return q;
           });
-          ALL_QUESTIONS = ALL_QUESTIONS.concat(futureQs);
+          // 旧版の解答履歴と原本は保存し、学生用の各画面は現行問題だけを参照する。
+          ALL_QUESTIONS = ALL_QUESTIONS.concat(futureQs.filter(q => !q.tags?.includes('旧版')));
         }
       } else {
         console.warn('future_questions.jsonl fetch failed:', res2.status, res2.statusText);
       }
     } catch(e2) { console.warn('future_questions.jsonl load error:', e2); }
-    // init records
+    // 未学習の新規番号も初期化し、旧版の過去の記録を上書きしない。
+    try {
+      const saved = JSON.parse(localStorage.getItem('eisei_records'));
+      if (saved && typeof saved === 'object' && !Array.isArray(saved)) records = saved;
+    } catch(e) {}
     ALL_QUESTIONS.forEach(q => {
       if (!records[q.problem_id]) records[q.problem_id] = {correct:0, wrong:0};
     });
-    // load saved records
-    try {
-      const saved = localStorage.getItem('eisei_records');
-      if (saved) records = JSON.parse(saved);
-    } catch(e) {}
     // 検証状態と「妥当」票数を読み込み（並行で実行、エラーでも続行）
     loadVerifiedQuestions();
     loadCorrectCounts();
@@ -1522,9 +1522,10 @@ function renderQuizCount() {
 function setQuizCount(n) { quizCount = n; renderHome(); }
 
 function renderStatsCompact(id) {
-  const total = Object.values(records).reduce((s,r)=>s+r.correct+r.wrong,0);
-  const correct = Object.values(records).reduce((s,r)=>s+r.correct,0);
-  const wrong = Object.values(records).reduce((s,r)=>s+r.wrong,0);
+  const active = ALL_QUESTIONS.map(q => records[q.problem_id]).filter(Boolean);
+  const correct = active.reduce((s,r)=>s+r.correct,0);
+  const wrong = active.reduce((s,r)=>s+r.wrong,0);
+  const total = correct + wrong;
   const pct = total ? Math.round(correct/total*100) : 0;
   const weak = ALL_QUESTIONS.filter(q => (records[q.problem_id]?.wrong || 0) > 0).length;
   const el = document.getElementById(id || 'stats-compact');

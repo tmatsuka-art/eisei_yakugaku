@@ -1,0 +1,195 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衛生化学｜国試問題台帳</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#1b3241;font:15px/1.72 "Yu Gothic Medium","Meiryo",sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1100px;margin:auto;padding:0 28px}header{background:#123442;color:white;padding:30px 0 25px;border-top:5px solid #44b8a8}header a{color:#b0efdf}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,35px);letter-spacing:.04em;margin:6px 0}h2{font-size:21px;margin:28px 0 10px}h3{font-size:16px}small,.sub{font-size:13px;color:#506877}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}.label{font:600 13px/1.5 Arial,sans-serif;letter-spacing:2px;color:#99ded4}a{color:#046f71;text-underline-offset:3px}nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}nav a{font-size:14px}section{scroll-margin:16px}.paper{background:white;border:1px solid #dbe2e3;border-radius:8px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:9px 14px;border-bottom:1px solid #e4e8ea;vertical-align:top}th{background:#e6eeef;font-weight:600;white-space:nowrap;color:#385360}tr:last-child td{border:0}tbody tr:hover{background:#f1f8f6}.num{text-align:right;white-space:nowrap}.note{background:#fff5e6;border-left:4px solid #bc7328;padding:14px 18px;margin:16px 0;border-radius:3px}.note b{color:#8d4b10}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{padding:17px 20px}.box p{margin-top:6px}.metrics{display:flex;gap:32px;flex-wrap:wrap;margin:14px 0 3px}.metrics b{font:600 28px Arial;color:#a3ecda;margin-right:6px}button,input,select{font:inherit;color:inherit;border-radius:5px;border:1px solid #b6cbcd;background:white;padding:6px 11px;max-width:100%}button{cursor:pointer;color:#006866;font-weight:bold}button:hover{background:#e1f5f0}.quick{margin:10px 0;display:flex;gap:7px;flex-wrap:wrap}.quick button{font-size:14px}.filters{display:flex;gap:7px;flex-wrap:wrap}input{flex:1;min-width:175px}.link{border:none;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.pages{display:flex;align-items:center;gap:10px;margin:12px 0}.pages button{padding:3px 10px;font-size:14px}button:disabled{color:#91a3a6;cursor:default}.tag{white-space:nowrap;background:#e5f2ef;color:#046663;padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;display:inline-block}.old{background:#faebdd;color:#944700}.total td{background:#e8f4ef;font-weight:bold}footer{margin:30px 0;padding-top:15px;border-top:1px solid #ced9d8;color:#526878;font-size:13px}#results td:first-child{font-family:Consolas,monospace;font-weight:bold}#results td:nth-child(4){min-width:210px}#lect td:nth-child(2){min-width:170px}#lect td{padding:5px 14px}#lect td:nth-child(n+3){text-align:right}.nowrap{white-space:nowrap}code{font-size:14px} @media(max-width:730px){main,header>div{padding:0 14px}.grid{grid-template-columns:1fr}.metrics{gap:14px}.metrics b{font-size:23px}td,th{padding:7px 9px}nav{gap:12px}body{font-size:14px}}@media print{body{background:white;font-size:11px}header,header a,.label,.metrics b{color:#123442;background:white}header{padding:9px 0}nav,#search,.quick{display:none}#lectures{break-before:page}#lect td{padding:1px 5px}table{font-size:11px}.paper{overflow:visible}tr,.box{break-inside:avoid}h2{font-size:15px;margin:12px 0 6px}}
+details summary{cursor:pointer;color:#096a6a}details .answer{white-space:pre-wrap;margin:8px 0;font-size:13px;overflow-wrap:anywhere}#results td{overflow-wrap:anywhere}.metrics span{white-space:nowrap}#health{overflow-wrap:anywhere}.ok{color:#17614c;padding:9px 0}#results td:nth-child(4){width:40%}button:focus-visible,a:focus-visible{outline:3px solid #ab6500}
+</style></head><body>
+<header id="top"><div>
+<div class="top"><span class="label">衛生化学分野　 /　薬剤師国家試験</span><a href="https://github.com/tmatsuka-art/eisei_yakugaku/tree/main">GitHub で原本を開く ↗</a></div>
+<h1>過去問・予想問題 台帳</h1>
+<div id="metrics" class="metrics"></div>
+<nav><a href="#search">問題検索</a><a href="#lectures">講義別集計</a><a href="#files">原本と更新方法</a><a href="index.html">学生用アプリ</a><a href="admin.html">管理画面</a></nav></div></header>
+<main>
+<p id="status" role="status" style="margin-top:18px">公開中の問題と講義別割当を読み込んでいます…</p>
+<div id="content" hidden>
+<section id="search"><h2>01　問題検索</h2>
+<p class="sub">番号、分野、問題文、選択肢、解説から検索できます。問題文を開くと詳細が表示されます。講義別集計はページ下部にあります。</p>
+<div id="quick" class="quick"></div>
+<div class="filters">
+<input type="search" id="term" aria-label="問題番号・キーワード" placeholder="例　F1575、105226、ビタミン">
+<select id="kind" aria-label="対象"><option value="">全問題</option></select>
+<select id="course" aria-label="講義回"><option value="">すべての講義回</option></select>
+<button id="reset">解除</button></div>
+<div class="pages"><b id="count" aria-live="polite"></b><button id="prev">前へ</button><button id="next">次へ</button></div>
+<div class="paper"><table><thead><tr><th>番号</th><th>講義回</th><th>分野</th><th>問題文・解説</th><th>区分・タグ</th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="health"></div>
+</section>
+<section id="lectures"><h2>02　講義別集計</h2>
+<p class="sub" style="margin-bottom:10px">回を選ぶと学生用の対象問題を表示します。過去問と現行の予想問題の合計が「出題対象」です。複数の講義に属する問題は各回に計上します。補足は講義を指定しない場合に利用できます。</p>
+<div class="paper"><table><thead><tr><th>講義回</th><th>テーマ</th><th class="num">過去問</th><th class="num">現行予想</th><th class="num">出題対象</th><th class="num">旧版</th></tr></thead><tbody id="lect"></tbody></table></div>
+</section>
+<section id="files"><h2>03　原本と更新方法</h2>
+<div class="grid">
+<div class="paper box"><h3>問題の履歴を確認する</h3>
+<p><a href="https://github.com/tmatsuka-art/eisei_yakugaku/commits/main/hygiene_with_images_v4.jsonl">過去問</a>　<a href="https://github.com/tmatsuka-art/eisei_yakugaku/commits/main/future_questions.jsonl">予想問題</a>　<a href="https://github.com/tmatsuka-art/eisei_yakugaku/commits/main/lecture_map.json">講義別割当</a>　<a href="https://github.com/tmatsuka-art/eisei_yakugaku/commits/main/supplementary.json">補足</a></p><p>main の公開後、ページを開くたびに再集計します。保存済みの旧版は教員用の台帳で参照できます。</p></div>
+<div class="paper box"><h3>授業用 Quiz Live は別管理</h3><p>ここに表示するのは学生用アプリの原本です。Quiz Live への新規登録や削除、旧版の扱いは別途確認してください。</p><p><a href="https://github.com/tmatsuka-art/eisei_yakugaku#readme">管理手順と整理記録</a></p></div>
+</div></section>
+<footer><a href="#top">先頭へ戻る</a>　｜　問題の出典・ライセンスは<a href="index.html">学生用アプリ</a>を参照してください。</footer>
+</div></main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const norm = s => s.normalize('NFKC').toLowerCase().trim();
+const fmt = n => n.toLocaleString('ja-JP');
+async function read(name) {
+  const res = await fetch(name + '?v=' + Date.now(), {cache:'no-store'});
+  if (!res.ok) throw Error(name + ' HTTP ' + res.status);
+  const text = await res.text();
+  try {
+    if (!name.endsWith('.jsonl')) return JSON.parse(text);
+    if (!text.trim()) throw Error('データなし');
+    return text.split('\n').filter(s=>s.trim()).map(s=>JSON.parse(s));
+  } catch(e) { throw Error(name + ' の形式を確認してください。' + e.message); }
+}
+function cell(tr, text, cls='') {
+  const td=tr.insertCell();
+  td.textContent=text;
+  td.className=cls;
+  return td;
+}
+function add(parent, tag, text, cls='') {
+  const node=document.createElement(tag);
+  node.textContent=text;
+  node.className=cls;
+  parent.append(node);
+  return node;
+}
+async function load() {
+  const [past, future, map, extra] = await Promise.all([
+    'hygiene_with_images_v4.jsonl','future_questions.jsonl','lecture_map.json','supplementary.json'
+  ].map(read));
+  const rows=new Map(), warnings=[], groups=[];
+  for (const [list,isFuture] of [[past,false],[future,true]]) {
+    for (const q of list) {
+      const id=q.problem_id;
+      if (!id || rows.has(id)) throw Error('番号が空か重複しています。' + id);
+      rows.set(id, {id, q, isFuture, old:isFuture && !!q.tags?.includes('旧版'),
+        courses:[], extra:'', search:norm([id,q._subcat,q.problem_text,...(q.choices||[]),q.comment].join(' '))});
+    }
+  }
+  for (const [subject,info] of Object.entries(map)) {
+    const lectures=[];
+    for (const [n,entry] of Object.entries(info.lectures)) {
+      const key=subject+'-'+n, members=[];
+      for (const id of entry.ids) {
+        const r=rows.get(id);
+        if (!r || r.courses.includes(key)) { warnings.push(key+' の参照不明または重複 '+id); continue; }
+        r.courses.push(key);
+        members.push(r);
+      }
+      lectures.push({key,theme:entry.theme,members});
+      el('course').add(new Option(key+' '+entry.theme,key));
+    }
+    groups.push({label:info.label,lectures});
+  }
+  for (const [id,label] of Object.entries(extra)) {
+    const r=rows.get(id);
+    if (!r || r.courses.length) warnings.push('補足の参照不明または講義と重複 '+id);
+    else r.extra=label;
+  }
+  const all=[...rows.values()];
+  const tests={
+    active:['出題対象',r=>!r.old],past:['過去問',r=>!r.isFuture],
+    future:['現行予想',r=>r.isFuture&&!r.old],old:['旧版',r=>r.old],
+    extra:['補足',r=>!!r.extra],none:['未分類',r=>!r.courses.length&&!r.extra],
+    many:['複数回',r=>r.courses.length>1],allFuture:['予想全件',r=>r.isFuture]
+  };
+  let page=0;
+  function filter(key='',course='',jump=true) {
+    el('term').value='';
+    el('kind').value=key;
+    el('course').value=course;
+    refresh();
+    if (jump) el('search').scrollIntoView();
+  }
+  for (const [key,[name,test]] of Object.entries(tests)) {
+    const label=name+' '+fmt(all.filter(test).length)+'問';
+    el('kind').add(new Option(label,key));
+    if (['old','extra','none','many'].includes(key)) add(el('quick'),'button',label).onclick=()=>filter(key);
+  }
+  const active=all.filter(tests.active[1]).length;
+  for (const [label,n] of [['出題対象',active],['過去問',past.length],['現行予想',active-past.length],['保存総数',all.length]]) {
+    const item=add(el('metrics'),'span','');
+    add(item,'b',fmt(n));
+    item.append('問 '+label);
+  }
+  function refresh(){page=0; show();}
+  function show(){
+    const key=el('kind').value, course=el('course').value;
+    const words=norm(el('term').value).split(/\s+/);
+    const found=all.filter(r=>(!key||tests[key][1](r)) && (!course||r.courses.includes(course)) &&
+      words.every(w=>r.search.includes(w)||norm(r.extra).includes(w)));
+    const len=found.length, start=page*15;
+    el('count').textContent=len?fmt(len)+'問中 '+(start+1)+'〜'+Math.min(start+15,len)+'問':'該当なし';
+    el('prev').disabled=!page;
+    el('next').disabled=start+15>=len;
+    el('results').replaceChildren();
+    for (const r of found.slice(start,start+15)) {
+      const tr=el('results').insertRow(), q=r.q;
+      cell(tr,r.id);
+      cell(tr,r.courses.join('、')||(r.extra?'補足':'未分類'),'nowrap');
+      cell(tr,r.extra||q._subcat||'');
+      const details=add(cell(tr,''),'details','');
+      const text=q.problem_text||'';
+      add(details,'summary',text.slice(0,48)+(text.length>48?'…':''));
+      const body=add(details,'div',text,'answer');
+      for(const path of q.assets||[]) {
+        if (!/^(FUTURE|JPPE_norm)\/[\w./-]+$/.test(path) || path.includes('..')) continue;
+        const img=add(body,'img','');
+        img.style.maxWidth='100%';
+        img.loading='lazy';
+        img.alt='問題図 '+r.id;
+        img.src=path;
+      }
+      if(q.choices?.[0]!=='IMAGES') (q.choices||[]).forEach((v,i)=>add(body,'div',(i+1)+'　'+v));
+      add(body,'b','登録正答　'+(q.answer||[]).join('、'));
+      add(body,'div',q.comment||'');
+      const td=cell(tr,'');
+      add(td,'span',r.isFuture?'予想':'過去問','tag');
+      for(const t of q.tags||[]) add(td,'span',t,t==='旧版'?'tag old':'tag');
+    }
+  }
+  el('prev').onclick=()=>{page--;show();};
+  el('next').onclick=()=>{page++;show();};
+  el('reset').onclick=()=>filter('','',false);
+  for(const id of ['kind','course','term']) el(id).oninput=refresh;
+  for(const g of groups) {
+    const totals=[0,0,0,0];
+    for(const {key,theme,members} of g.lectures) {
+      const tr=el('lect').insertRow();
+      add(cell(tr,''),'button',key,'link').onclick=()=>filter('active',key);
+      cell(tr,theme);
+      ['past','future','active','old'].forEach((k,i)=>{
+        const n=members.filter(tests[k][1]).length;
+        cell(tr,n); totals[i]+=n;
+      });
+    }
+    const tr=el('lect').insertRow();
+    tr.className='total';
+    cell(tr,g.label+'　延べ件数').colSpan=2;
+    for(const n of totals) cell(tr,fmt(n));
+  }
+  const pending=all.filter(tests.none[1]);
+  if(pending.length) warnings.push('未分類 '+pending.map(r=>r.id).join('、'));
+  el('health').className=warnings.length?'note':'ok';
+  el('health').textContent=warnings.join(' ／ ')||'番号の重複・割当先の参照エラー・未分類はありません。';
+  show();
+  el('status').textContent='集計日時　'+new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間）　公開中のファイルから集計';
+  el('content').hidden=false;
+}
+load().catch(e=>{
+  el('status').className='note';
+  el('status').textContent='台帳を読み込めませんでした。公開ページを再読み込みしてください。 '+e.message;
+});
+</script>
+</body></html>
